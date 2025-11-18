@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tala Learning</title>
+
+<style>
+    body {
+        font-family: "Comic Sans MS", sans-serif;
+        background: linear-gradient(135deg, #ffd6f5, #ffe8fc);
+        padding:20px;
+        text-align:center;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0;}
+        to {opacity:1;}
+    }
+
+    h1 {
+        color:#ff3e9d;
+        text-shadow:2px 2px #ffc1e5;
+        font-size:40px;
+        margin-bottom:10px;
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        0% {transform:scale(0.6);}
+        100% {transform:scale(1);}
+    }
+
+    .section {
+        background:white;
+        padding:20px;
+        margin:20px auto;
+        border-radius:20px;
+        max-width:750px;
+        box-shadow:0 0 15px #ffb4e6;
+        animation: slideUp 1s ease;
+    }
+
+    @keyframes slideUp {
+        from {transform:translateY(40px); opacity:0;}
+        to {transform:translateY(0); opacity:1;}
+    }
+
+    .word {
+        display:inline-block;
+        background:#ff9ad5;
+        margin:8px;
+        padding:12px 20px;
+        border-radius:30px;
+        color:white;
+        font-size:22px;
+        cursor:pointer;
+        transition:0.2s;
+        box-shadow:0 4px #ff70c4;
+    }
+
+    .word:hover {
+        transform:scale(1.1);
+        background:#ff82cc;
+    }
+</style>
+</head>
+<body>
+
+<h1>💗 موقع تالا التعليمي 💗</h1>
+<p style="color:#d63384; font-size:22px;">اضغطي على أي كلمة لسماع نطقها 🎀</p>
+
+<!-- Seasons -->
+<div class="section">
+    <h2 style="color:#ff4fa7;">🌤️ الفصول الأربعة (Seasons)</h2>
+
+    <div class="word" onclick="speak('Spring')">Spring 🌸</div>
+    <div class="word" onclick="speak('Summer')">Summer ☀️</div>
+    <div class="word" onclick="speak('Fall')">Fall 🍁</div>
+    <div class="word" onclick="speak('Winter')">Winter ❄️</div>
+</div>
+
+<!-- Opposites -->
+<div class="section">
+    <h2 style="color:#ff4fa7;">🔄 الأضداد (Opposites)</h2>
+
+    <div class="word" onclick="speak('long')">long 📏</div>
+    <div class="word" onclick="speak('short')">short 📏</div>
+    <div class="word" onclick="speak('big')">big 🔵</div>
+    <div class="word" onclick="speak('small')">small 🔵</div>
+    <div class="word" onclick="speak('quiet')">quiet 🤫</div>
+    <div class="word" onclick="speak('noisy')">noisy 🔊</div>
+    <div class="word" onclick="speak('weak')">weak 😔</div>
+    <div class="word" onclick="speak('strong')">strong 💪</div>
+</div>
+
+<!-- C & G -->
+<div class="section">
+    <h2 style="color:#ff4fa7;">🔤 كلمات C & G</h2>
+
+    <div class="word" onclick="speak('cat')">cat 🐱</div>
+    <div class="word" onclick="speak('cake')">cake 🍰</div>
+    <div class="word" onclick="speak('cap')">cap 🧢</div>
+
+    <div class="word" onclick="speak('goat')">goat 🐐</div>
+    <div class="word" onclick="speak('gorilla')">gorilla 🦍</div>
+    <div class="word" onclick="speak('girl')">girl 👧</div>
+</div>
+
+<!-- SN / SH -->
+<div class="section">
+    <h2 style="color:#ff4fa7;">🟡 كلمات SN / SH</h2>
+
+    <div class="word" onclick="speak('snow')">snow ❄️</div>
+    <div class="word" onclick="speak('snake')">snake 🐍</div>
+    <div class="word" onclick="speak('shake')">shake ✋</div>
+</div>
+
+<!-- Months by Seasons (LAST SECTION) -->
+<div class="section">
+    <h2 style="color:#ff4fa7;">📅 الشهور حسب الفصول</h2>
+
+    <h3>🌸 Spring (الربيع)</h3>
+    <div class="word" onclick="speak('March')">March</div>
+    <div class="word" onclick="speak('April')">April</div>
+    <div class="word" onclick="speak('May')">May</div>
+
+    <h3>☀️ Summer (الصيف)</h3>
+    <div class="word" onclick="speak('June')">June</div>
+    <div class="word" onclick="speak('July')">July</div>
+    <div class="word" onclick="speak('August')">August</div>
+
+    <h3>🍁 Fall (الخريف)</h3>
+    <div class="word" onclick="speak('September')">September</div>
+    <div class="word" onclick="speak('October')">October</div>
+    <div class="word" onclick="speak('November')">November</div>
+
+    <h3>❄️ Winter (الشتاء)</h3>
+    <div class="word" onclick="speak('December')">December</div>
+    <div class="word" onclick="speak('January')">January</div>
+    <div class="word" onclick="speak('February')">February</div>
+</div>
+
+<script>
+function speak(text){
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US";
+
+    const voices = speechSynthesis.getVoices();
+    if (voices.length > 0) {
+        msg.voice = voices.find(v => v.lang.includes("en")) || voices[0];
+    }
+
+    window.speechSynthesis.speak(msg);
+}
+
+window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>
